@@ -267,7 +267,7 @@ a {
 #close-donate {
   background: none;
   border: none;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255, 255, 255, 0.55);
   font-size: 1.1rem;
   cursor: pointer;
   line-height: 1;
@@ -279,7 +279,29 @@ a {
   color: #fff;
 }
 
+#donate-banner[hidden] {
+  display: none;
+}
+
+#clear-history {
+  width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #b58cff;
+  outline-offset: 2px;
+}
+
 @keyframes slideDown {
-  from { transform: translateY(-100%); opacity: 0; }
-  to   { transform: translateY(0);     opacity: 1; }
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }

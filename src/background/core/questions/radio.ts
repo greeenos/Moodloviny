@@ -30,14 +30,23 @@ function handleRadio(
     }))
     .filter(obj => obj.value !== '');
 
-  const bestAnswer = pickBestReponse(gptAnswer.normalizedResponse, possibleAnswers);
+  const bestAnswer = pickBestReponse(
+    gptAnswer.normalizedResponse,
+    possibleAnswers,
+    config.minConfidence
+  );
+
+  if (!bestAnswer.element) {
+    throw new Error('Odpověď se nepodařilo bezpečně přiřadit k žádné možnosti.');
+  }
 
   if (config.logs && bestAnswer.value) {
     Logs.bestAnswer(bestAnswer.value, bestAnswer.similarity);
   }
 
   const correctInput = bestAnswer.element as HTMLInputElement;
-  const hoverTarget = (correctInput.closest('label') || correctInput.parentElement ||
+  const hoverTarget = (correctInput.closest('label') ||
+    correctInput.parentElement ||
     correctInput) as HTMLElement;
 
   applyWithOptionalHover({

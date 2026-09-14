@@ -28,12 +28,12 @@ Jednoduché rozšíření pro **Chrome / Brave / Opera**, které pomáhá s otá
 
 Podporuje 4 poskytovatele:
 
-| Poskytovatel     | Poznámka                | Status                                      |
-| ---------------- | ----------------------- | ------------------------------------------- |
-| OpenAI           | Placené                 | ❌ Aktuálně nefunkční (pracuje se na opravě) |
-| Google Gemini    | Zdarma pro studenty     | ✅ 100% funkční                              |
-| Anthropic Claude | Placené                 | ❌ Aktuálně nefunkční (pracuje se na opravě) |
-| OpenRouter       | Zdarma i placené modely | ✅ 100% funkční                              |
+| Poskytovatel     | Poznámka                | Status          |
+| ---------------- | ----------------------- | --------------- |
+| OpenAI           | Placené                 | ✅ Podporováno  |
+| Google Gemini    | Zdarma pro studenty     | ✅ 100% funkční |
+| Anthropic Claude | Placené                 | ✅ Podporováno  |
+| OpenRouter       | Zdarma i placené modely | ✅ 100% funkční |
 
 ---
 
@@ -73,12 +73,12 @@ npm run build
 
 ## Jak získat API klíč
 
-| Poskytovatel | Odkaz |
-|---|---|
-| OpenAI | https://platform.openai.com/api-keys |
-| Google Gemini | https://aistudio.google.com/app/apikey |
+| Poskytovatel     | Odkaz                                  |
+| ---------------- | -------------------------------------- |
+| OpenAI           | https://platform.openai.com/api-keys   |
+| Google Gemini    | https://aistudio.google.com/app/apikey |
 | Anthropic Claude | https://console.anthropic.com/api/keys |
-| OpenRouter | https://openrouter.ai/keys |
+| OpenRouter       | https://openrouter.ai/keys             |
 
 ---
 
@@ -88,28 +88,28 @@ npm run build
 
 ### OpenAI
 
-| Model | Použití |
-|---|---|
-| `gpt-5.4` | Nejlepší kvalita |
-| `gpt-5.4-mini` | Nejlepší poměr cena/výkon |
+| Model          | Použití                     |
+| -------------- | --------------------------- |
+| `gpt-5.4`      | Nejlepší kvalita            |
+| `gpt-5.4-mini` | Nejlepší poměr cena/výkon   |
 | `gpt-5.4-nano` | Nejlevnější rychlá varianta |
 
 ### Google Gemini
 
-| Model | Použití |
-|---|---|
-| `gemini-3.1-pro-preview` | Nejlepší kvalita |
-| `gemini-2.5-pro` | Stabilní univerzální volba |
-| `gemini-2.5-flash` | Nejlepší rychlost a cena |
+| Model                    | Použití                    |
+| ------------------------ | -------------------------- |
+| `gemini-3.1-pro-preview` | Nejlepší kvalita           |
+| `gemini-2.5-pro`         | Stabilní univerzální volba |
+| `gemini-2.5-flash`       | Nejlepší rychlost a cena   |
 
 ### Anthropic Claude
 
 > Claude Opus je pro testové otázky zbytečně drahý — není potřeba.
 
-| Model | Použití |
-|---|---|
-| `claude-sonnet-4-6` | Nejlepší kvalita/cena |
-| `claude-haiku-4-5` | Nejrychlejší a nejlevnější |
+| Model               | Použití                    |
+| ------------------- | -------------------------- |
+| `claude-sonnet-4-6` | Nejlepší kvalita/cena      |
+| `claude-haiku-4-5`  | Nejrychlejší a nejlevnější |
 
 ### OpenRouter
 
@@ -117,84 +117,99 @@ Modely jsou v rozšíření řazené: nejdřív nejlepší **zdarma**, pak **pla
 
 **Zdarma:**
 
-| Model |
-|---|
-| `qwen/qwen3-coder:free` |
-| `openai/gpt-oss-120b:free` |
+| Model                                    |
+| ---------------------------------------- |
+| `qwen/qwen3-coder:free`                  |
+| `openai/gpt-oss-120b:free`               |
 | `meta-llama/llama-3.3-70b-instruct:free` |
-| `google/gemma-4-31b-it:free` |
+| `google/gemma-4-31b-it:free`             |
 | `nvidia/nemotron-3-super-120b-a12b:free` |
 
 **Placené:**
 
-| Model |
-|---|
+| Model                         |
+| ----------------------------- |
 | `anthropic/claude-sonnet-4.6` |
-| `openai/gpt-5.4` |
-| `google/gemini-2.5-pro` |
-| `openai/gpt-5.4-mini` |
+| `openai/gpt-5.4`              |
+| `google/gemini-2.5-pro`       |
+| `openai/gpt-5.4-mini`         |
 
 ### Rychlé doporučení
 
-| Situace | Doporučený model |
-|---|---|
+| Situace          | Doporučený model                                         |
+| ---------------- | -------------------------------------------------------- |
 | Nejlepší kvalita | `gpt-5.4`, `claude-sonnet-4-6`, `gemini-3.1-pro-preview` |
-| Rychlost a cena | `gpt-5.4-mini`, `gemini-2.5-flash`, `claude-haiku-4-5` |
-| Zdarma | `qwen/qwen3-coder:free`, `openai/gpt-oss-120b:free` |
+| Rychlost a cena  | `gpt-5.4-mini`, `gemini-2.5-flash`, `claude-haiku-4-5`   |
+| Zdarma           | `qwen/qwen3-coder:free`, `openai/gpt-oss-120b:free`      |
 
 ---
 
 ## Podporované typy otázek
 
-| ✅ Podporováno | ❌ Nepodporováno |
-|---|---|
-| Jedna správná odpověď (radio) | Nahrávání souborů |
+| ✅ Podporováno                     | ❌ Nepodporováno                   |
+| ---------------------------------- | ---------------------------------- |
+| Jedna správná odpověď (radio)      | Nahrávání souborů                  |
 | Více správných odpovědí (checkbox) | Některé složité interaktivní prvky |
-| Rozbalovací seznam (select) | |
-| Číselné pole | |
-| Textové pole | |
-| Delší text (Atto editor) | |
-| Seřazení položek | |
-| Párování | |
-| Drag & drop do textu (ddwtos) | |
+| Rozbalovací seznam (select)        |                                    |
+| Číselné pole                       |                                    |
+| Textové pole                       |                                    |
+| Delší text (Atto editor)           |                                    |
+| Seřazení položek                   |                                    |
+| Párování                           |                                    |
+| Drag & drop do textu (ddwtos)      |                                    |
 
 ---
 
 ## Režimy
 
-| Režim | Popis |
-|---|---|
-| **Automatické vyplnění** | Odpověď se zapíše rovnou do pole |
-| **Schránka** | Odpověď se zkopíruje — vložte přes Ctrl/Cmd+V |
-| **Otázka↔Odpověď** | Přepínání textu otázky a odpovědi |
+| Režim                    | Popis                                         |
+| ------------------------ | --------------------------------------------- |
+| **Automatické vyplnění** | Odpověď se zapíše rovnou do pole              |
+| **Schránka**             | Odpověď se zkopíruje — vložte přes Ctrl/Cmd+V |
+| **Otázka↔Odpověď**      | Přepínání textu otázky a odpovědi             |
+
+## Studijní pomoc
+
+| Režim                    | Popis                                        |
+| ------------------------ | -------------------------------------------- |
+| **Odpověď**              | Vrátí stručnou odpověď                       |
+| **Nápověda bez řešení**  | Pomůže s postupem bez prozrazení výsledku    |
+| **Řešení s vysvětlením** | Doplní krátké zdůvodnění                     |
+| **Kontrola mé odpovědi** | Posoudí vyplněnou odpověď a dá zpětnou vazbu |
 
 ---
 
 ## Nastavení — přehled možností
 
-| Možnost | Popis |
-|---|---|
-| Efekt psaní | Odpověď se zobrazuje postupně jako psaní |
-| Efekt mouseover | Aktivace po najetí myší na odpovědi |
-| Neomezené pokusy | Rozšíření se po kliknutí nevypne |
-| Uložit historii | Lepší kontext, ale vyšší spotřeba tokenů |
-| Zahrnout obrázky | Vhodné pro otázky s grafy a obrázky |
-| Kód aktivace | Ruční ochrana — rozšíření se zapne jen po zadání kódu |
+| Možnost           | Popis                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Efekt psaní       | Odpověď se zobrazuje postupně jako psaní              |
+| Efekt mouseover   | Aktivace po najetí myší na odpovědi                   |
+| Neomezené pokusy  | Rozšíření se po kliknutí nevypne                      |
+| Uložit historii   | Lepší kontext, ale vyšší spotřeba tokenů              |
+| Zahrnout obrázky  | Vhodné pro otázky s grafy a obrázky                   |
+| Kód aktivace      | Ruční ochrana — rozšíření se zapne jen po zadání kódu |
+| Minimální jistota | Při nízké jistotě se odpověď automaticky nevyplní     |
+
+API klíč se ukládá pouze lokálně v profilu prohlížeče a nesynchronizuje se přes účet Google.
 
 ---
 
 ## Nejčastější problémy
 
 ### API klíč nefunguje
+
 - Zkontrolujte, že je vložen celý klíč bez mezer
 - Ověřte, že klíč není zrušený nebo bez kreditu
 
 ### Nenačítají se modely
+
 - Klíč je neplatný nebo chybí oprávnění
 - Služba může mít dočasný výpadek
 - U vlastního endpointu zkontrolujte URL
 
 ### Odpověď se nevyplní do pole
+
 - Zkuste zapnout **Efekt mouseover**
 - Nejdřív klikněte do pole, pak spusťte akci
 

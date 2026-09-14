@@ -10,29 +10,19 @@ const GEMINI_FALLBACK_MODELS = [
   'gemini-2.5-pro',
   'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
-  'gemini-flash-latest',
+  'gemini-flash-latest'
 ];
 
-const OPENAI_FALLBACK_MODELS = [
-  'gpt-5.4',
-  'gpt-5.4-mini',
-  'gpt-5.4-nano',
-  'o3',
-  'gpt-4.1-mini',
-];
+const OPENAI_FALLBACK_MODELS = ['gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'o3', 'gpt-4.1-mini'];
 
-const CLAUDE_FALLBACK_MODELS = [
-  'claude-opus-4-6',
-  'claude-sonnet-4-6',
-  'claude-haiku-4-5',
-];
+const CLAUDE_FALLBACK_MODELS = ['claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5'];
 
 export const OPENROUTER_RECOMMENDED_FREE_MODELS = [
   'qwen/qwen3-coder:free',
   'openai/gpt-oss-120b:free',
   'meta-llama/llama-3.3-70b-instruct:free',
   'google/gemma-4-31b-it:free',
-  'nvidia/nemotron-3-super-120b-a12b:free',
+  'nvidia/nemotron-3-super-120b-a12b:free'
 ];
 
 export const OPENROUTER_RECOMMENDED_PAID_MODELS = [
@@ -40,7 +30,7 @@ export const OPENROUTER_RECOMMENDED_PAID_MODELS = [
   'anthropic/claude-sonnet-4.6',
   'openai/gpt-5.4',
   'google/gemini-2.5-pro',
-  'openai/gpt-5.4-mini',
+  'openai/gpt-5.4-mini'
 ];
 
 export function getRecommendedModelsForProvider(provider?: string): string[] {
@@ -66,20 +56,22 @@ export function normalizeProvider(provider?: string): Provider {
 export function getProviderBaseURL(provider?: string, baseURL?: string): string | undefined {
   const customBaseURL = baseURL?.trim();
 
+  if (customBaseURL) return customBaseURL.replace(/\/+$/, '');
+
   const normalized = normalizeProvider(provider);
   if (normalized === 'openai') return OPENAI_BASE_URL;
   if (normalized === 'gemini') return GEMINI_OPENAI_BASE_URL;
   if (normalized === 'claude') return ANTHROPIC_BASE_URL;
   if (normalized === 'openrouter') return OPENROUTER_BASE_URL;
 
-  if (customBaseURL) return customBaseURL;
   return undefined;
 }
 
 export function supportsImageInput(model: string): boolean {
   const modelName = normalizeModelId(model).toLowerCase();
 
-  if (modelName.startsWith('gemini')) return true;
+  if (modelName.includes('gemini') || modelName.includes('claude')) return true;
+  if (/(vision|pixtral|qwen[^/]*vl)/.test(modelName)) return true;
 
   const openAIVersion = modelName.match(/gpt-(\d+)/);
   return Number(openAIVersion?.[1] ?? 0) >= 4;

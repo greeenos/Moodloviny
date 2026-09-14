@@ -46,10 +46,13 @@ function handleDdwtos(config: Config, questionElement: HTMLElement, gptAnswer: G
 
     const best = pickBestReponse(
       normalizeText(answers[i]),
-      choices.map(c => ({ element: c.element, value: c.value }))
+      choices.map(c => ({ element: c.element, value: c.value })),
+      config.minConfidence
     );
 
-    if (!best.element) continue;
+    if (!best.element) {
+      throw new Error('Odpověď se nepodařilo bezpečně přiřadit k přetahované položce.');
+    }
 
     const matched = choices.find(c => c.element === best.element);
     if (!matched) continue;

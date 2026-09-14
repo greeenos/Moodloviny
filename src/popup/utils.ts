@@ -14,5 +14,7 @@ export function showMessage({
   message.style.color = isError ? 'red' : 'limegreen';
   message.textContent = msg;
   message.style.display = 'block';
-  if (!isInfinite) setTimeout(() => (message.style.display = 'none'), 5000);
+  if (hideTimer) clearTimeout(hideTimer);
+  if (!isInfinite) hideTimer = setTimeout(() => (message.style.display = 'none'), 5000);
 }
+let hideTimer: ReturnType<typeof setTimeout> | undefined;

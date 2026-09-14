@@ -4,7 +4,9 @@
  * @param quality (default: 0.75 -> 75%)
  * @returns
  */
-function imageToBase64(imageElement: HTMLImageElement, quality = 0.75): Promise<string> {
+const MAX_IMAGE_EDGE = 1600;
+
+function imageToBase64(imageElement: HTMLImageElement, quality = 0.78): Promise<string> {
   return new Promise((resolve, reject) => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
@@ -18,12 +20,18 @@ function imageToBase64(imageElement: HTMLImageElement, quality = 0.75): Promise<
     const img = new Image();
     img.crossOrigin = 'Anonymous';
     img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0);
+      const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      const base64 = canvas.toDataURL('image/png', quality);
-      resolve(base64);
+      try {
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } catch (error) {
+        reject(error);
+      }
 
       canvas.remove();
     };

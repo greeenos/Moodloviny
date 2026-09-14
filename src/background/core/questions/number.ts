@@ -45,5 +45,4 @@ function handleNumber(
   return true;
 }
 
-
 export default handleNumber;

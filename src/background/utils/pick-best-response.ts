@@ -4,6 +4,8 @@ type BestResponse = {
   element: HTMLElement | null;
 };
 
+export const DEFAULT_MIN_SIMILARITY = 0.58;
+
 /**
  * Calculate the levenshtein distance between two sentence
  * @param str1
@@ -55,7 +57,8 @@ function sentenceSimilarity(str1: string, str2: string) {
  */
 export function pickBestReponse(
   answer: string,
-  arr: { element: HTMLElement; value: string }[]
+  arr: { element: HTMLElement; value: string }[],
+  minSimilarity = DEFAULT_MIN_SIMILARITY
 ): BestResponse {
   let bestResponse: BestResponse = {
     element: null,
@@ -71,7 +74,9 @@ export function pickBestReponse(
       bestResponse = { element: obj.element, value: obj.value, similarity };
     }
   }
-  return bestResponse;
+  return bestResponse.similarity >= minSimilarity
+    ? bestResponse
+    : { ...bestResponse, element: null };
 }
 
 /**

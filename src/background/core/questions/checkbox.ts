@@ -35,7 +35,11 @@ function handleCheckbox(
   // Find the best answers elements
   const correctElements: Set<HTMLInputElement> = new Set();
   for (const correct of corrects) {
-    const bestAnswer = pickBestReponse(correct, possibleAnswers);
+    const bestAnswer = pickBestReponse(correct, possibleAnswers, config.minConfidence);
+
+    if (!bestAnswer.element) {
+      throw new Error('Jednu z odpovědí se nepodařilo bezpečně přiřadit k možnostem.');
+    }
 
     if (config.logs && bestAnswer.value) {
       Logs.bestAnswer(bestAnswer.value, bestAnswer.similarity);
@@ -52,7 +56,9 @@ function handleCheckbox(
 
     if (!needAction) continue;
 
-    const hoverTarget = (element.closest('label') || element.parentElement || element) as HTMLElement;
+    const hoverTarget = (element.closest('label') ||
+      element.parentElement ||
+      element) as HTMLElement;
     const targetCheckedState = correctElements.has(element);
 
     applyWithOptionalHover({

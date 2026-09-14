@@ -29,7 +29,7 @@ export function handleModeChange() {
 // Mode hanlder
 for (const button of modes) {
   button.addEventListener('click', function () {
-    const value = button.value;
+    const value = button.value as typeof globalData.actualMode;
     globalData.actualMode = value;
     for (const mode of modes) {
       if (mode.value !== value) {

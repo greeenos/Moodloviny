@@ -10,9 +10,8 @@ module.exports = [
     output: {
       file: './extension/Moodloviny.js',
       format: 'umd',
-      sourcemap: true
+      sourcemap: false
     },
-    onwarn() {},
     plugins: [nodeResolve(), ts(config), terser()]
   },
 
@@ -21,9 +20,8 @@ module.exports = [
     output: {
       file: './extension/popup/popup.js',
       format: 'umd',
-      sourcemap: true
+      sourcemap: false
     },
-    onwarn() {},
     plugins: [nodeResolve(), ts(config), terser()]
   },
 
@@ -32,9 +30,8 @@ module.exports = [
     output: {
       file: './extension/service-worker.js',
       format: 'umd',
-      sourcemap: true
+      sourcemap: false
     },
-    onwarn() {},
     plugins: [nodeResolve(), ts(config), terser()]
   }
 ];

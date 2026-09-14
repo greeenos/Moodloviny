@@ -12,7 +12,7 @@ function getAttoInput(inputList: NodeListOf<HTMLElement>): HTMLElement | null {
   return null;
 }
 
-function setAttoValue(iframeBody: HTMLBodyElement, value: string) {
+function setAttoValue(iframeBody: HTMLElement, value: string) {
   const textContainer = iframeBody.querySelector('p');
   if (!textContainer) return;
 

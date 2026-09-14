@@ -36,7 +36,11 @@ function handleSelect(
       }))
       .filter(obj => obj.value !== '');
 
-    const bestAnswer = pickBestReponse(corrects[i], possibleAnswers);
+    const bestAnswer = pickBestReponse(corrects[i], possibleAnswers, config.minConfidence);
+
+    if (!bestAnswer.element) {
+      throw new Error('Odpověď se nepodařilo bezpečně přiřadit k položce seznamu.');
+    }
 
     if (config.logs && bestAnswer.value) {
       Logs.bestAnswer(bestAnswer.value, bestAnswer.similarity);

@@ -29,7 +29,8 @@ function createDdwtosQuestion(formulation: HTMLElement): string {
 
   if (choiceTexts.length > 0) {
     questionText += '\nAvailable words: ' + choiceTexts.join(', ');
-    questionText += '\nFill in each blank with one of the available words. Write one answer per line in order.';
+    questionText +=
+      '\nFill in each blank with one of the available words. Write one answer per line in order.';
   }
 
   return normalizeText(questionText, false);

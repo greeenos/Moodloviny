@@ -1,4 +1,6 @@
-export const globalData = { actualMode: 'autocomplete' };
+export const globalData: {
+  actualMode: 'autocomplete' | 'clipboard' | 'question-to-answer';
+} = { actualMode: 'autocomplete' };
 
 export const inputsCheckbox = [
   'logs',

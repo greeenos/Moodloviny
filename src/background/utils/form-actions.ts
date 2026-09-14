@@ -74,13 +74,7 @@ export function applyWithOptionalHover({
   setTimeout(applyOnce, fallbackDelayMs);
 }
 
-export function runTypingEffect({
-  text,
-  apply
-}: {
-  text: string;
-  apply: (value: string) => void;
-}) {
+export function runTypingEffect({ text, apply }: { text: string; apply: (value: string) => void }) {
   const finalText = text ?? '';
 
   if (finalText.length === 0) {

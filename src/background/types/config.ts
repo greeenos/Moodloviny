@@ -17,6 +17,8 @@ type Config = {
   mode?: 'autocomplete' | 'question-to-answer' | 'clipboard';
   baseURL?: string;
   maxTokens?: number;
+  minConfidence?: number;
+  learningMode?: 'answer' | 'hint' | 'explain' | 'review';
 };
 
 export default Config;

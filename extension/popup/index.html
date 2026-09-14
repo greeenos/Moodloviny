@@ -10,18 +10,19 @@
     <script src="./popup.js" defer></script>
 
     <link rel="icon" type="image/png" href="../icon.png" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
   </head>
 
   <body>
     <div id="donate-banner">
-      <span>☕ Líbí se ti rozšíření? <a href="https://polygonscan.com/address/0x7E7d37CB49e34C62A4F299B74e784FfBEeb3050e" target="_blank" rel="noopener noreferrer">Podpořit projekt</a></span>
+      <span
+        >☕ Líbí se ti rozšíření?
+        <a
+          href="https://polygonscan.com/address/0x7E7d37CB49e34C62A4F299B74e784FfBEeb3050e"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Podpořit projekt</a
+        ></span
+      >
       <button id="close-donate" aria-label="Zavřít">×</button>
     </div>
     <main>
@@ -35,7 +36,9 @@
       <!-- NASTAVENÍ -->
       <div class="settings" id="settings">
         <div class="line center">
-          <label for="provider" class="textLabel">Poskytovatel<span class="required">*</span>:</label>
+          <label for="provider" class="textLabel"
+            >Poskytovatel<span class="required">*</span>:</label
+          >
           <select id="provider">
             <option value="openai">OpenAI (ChatGPT, GPT-4)</option>
             <option value="gemini">Google Gemini (zdarma)</option>
@@ -50,6 +53,15 @@
         <div class="line center">
           <label for="model" class="textLabel">Model<span class="required">*</span>:</label>
           <select id="model"></select>
+        </div>
+        <div class="line center">
+          <label for="learningMode" class="textLabel">Pomoc:</label>
+          <select id="learningMode">
+            <option value="answer">Odpověď</option>
+            <option value="hint">Nápověda bez řešení</option>
+            <option value="explain">Řešení s vysvětlením</option>
+            <option value="review">Kontrola mé odpovědi</option>
+          </select>
         </div>
         <p id="model-loading" class="model-loading" aria-live="polite"></p>
         <p id="model-recommendations" class="model-recommendations"></p>
@@ -67,7 +79,14 @@
         </div>
         <div class="line center">
           <label for="maxTokens" class="textLabel">Max tokeny:</label>
-          <input id="maxTokens" type="number" />
+          <input id="maxTokens" type="number" min="1" max="350" />
+        </div>
+        <div class="line center">
+          <label for="minConfidence" class="textLabel">Min. jistota:</label>
+          <input id="minConfidence" type="number" min="0" max="100" value="58" />
+        </div>
+        <div class="line center">
+          <button id="clear-history" type="button" class="secondary">Vymazat historii testu</button>
         </div>
       </div>
 
@@ -77,7 +96,7 @@
       </div>
 
       <div class="line center-y mt">
-        <i class="fa-solid fa-robot"></i>
+        <span aria-hidden="true">🤖</span>
         <p>Režim:</p>
       </div>
       <div class="line">
@@ -92,7 +111,7 @@
         </ul>
       </div>
       <div class="line mt center-y">
-        <i class="fa-solid fa-gear"></i>
+        <span aria-hidden="true">⚙️</span>
         <p>Možnosti:</p>
       </div>
       <div class="line center options-grid">
@@ -151,7 +170,7 @@
         >
           ☕ Podpořit
         </a>
-        <
+        <a
           href="https://github.com/greeenos/Moodloviny#readme"
           target="_blank"
           rel="noopener noreferrer"

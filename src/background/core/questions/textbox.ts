@@ -2,7 +2,9 @@ import type Config from '../../types/config';
 import type GPTAnswer from '../../types/gpt-answer';
 import { fillInputValue, runTypingEffect } from 'background/utils/form-actions';
 
-function getTextboxInput(inputList: NodeListOf<HTMLElement>): HTMLInputElement | HTMLTextAreaElement | null {
+function getTextboxInput(
+  inputList: NodeListOf<HTMLElement>
+): HTMLInputElement | HTMLTextAreaElement | null {
   const candidates = Array.from(inputList);
 
   for (const candidate of candidates) {
