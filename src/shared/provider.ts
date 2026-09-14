@@ -7,30 +7,36 @@ const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
 
 const GEMINI_FALLBACK_MODELS = [
   'gemini-3.1-pro-preview',
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
   'gemini-2.5-pro',
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
-  'gemini-flash-latest'
+  'gemini-2.5-flash'
 ];
 
-const OPENAI_FALLBACK_MODELS = ['gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'o3', 'gpt-4.1-mini'];
+const OPENAI_FALLBACK_MODELS = ['gpt-6-astra', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'];
 
-const CLAUDE_FALLBACK_MODELS = ['claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5'];
+const CLAUDE_FALLBACK_MODELS = [
+  'claude-fable-5-1',
+  'claude-opus-5',
+  'claude-sonnet-5',
+  'claude-haiku-4-5'
+];
 
 export const OPENROUTER_RECOMMENDED_FREE_MODELS = [
-  'qwen/qwen3-coder:free',
-  'openai/gpt-oss-120b:free',
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'google/gemma-4-31b-it:free',
-  'nvidia/nemotron-3-super-120b-a12b:free'
+  'openrouter/free',
+  'thinkingmachines/inkling:free',
+  'inclusionai/ling-3.0-flash-vl:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'google/gemma-4-31b-it:free'
 ];
 
 export const OPENROUTER_RECOMMENDED_PAID_MODELS = [
-  'anthropic/claude-opus-4.6',
-  'anthropic/claude-sonnet-4.6',
-  'openai/gpt-5.4',
-  'google/gemini-2.5-pro',
-  'openai/gpt-5.4-mini'
+  'anthropic/claude-fable-5.1',
+  'openai/gpt-6-astra',
+  'anthropic/claude-opus-5',
+  'openai/gpt-5.6-sol',
+  'anthropic/claude-sonnet-5',
+  'google/gemini-3.8-flash'
 ];
 
 export function getRecommendedModelsForProvider(provider?: string): string[] {
@@ -70,8 +76,9 @@ export function getProviderBaseURL(provider?: string, baseURL?: string): string 
 export function supportsImageInput(model: string): boolean {
   const modelName = normalizeModelId(model).toLowerCase();
 
+  if (modelName === 'openrouter/free') return true;
   if (modelName.includes('gemini') || modelName.includes('claude')) return true;
-  if (/(vision|pixtral|qwen[^/]*vl)/.test(modelName)) return true;
+  if (/(vision|pixtral|inkling|gemma-4|(?:^|[/_-])vl(?:$|[/_.:-]))/.test(modelName)) return true;
 
   const openAIVersion = modelName.match(/gpt-(\d+)/);
   return Number(openAIVersion?.[1] ?? 0) >= 4;

@@ -84,32 +84,35 @@ npm run build
 
 ## Jaký model vybrat
 
-> Aktuální doporučení — duben 2026. Modely se mění rychle.
+> Aktualizováno v září 2026 podle oficiálních katalogů. Modely a jejich dostupnost se mění rychle.
 
 ### OpenAI
 
-| Model          | Použití                     |
-| -------------- | --------------------------- |
-| `gpt-5.4`      | Nejlepší kvalita            |
-| `gpt-5.4-mini` | Nejlepší poměr cena/výkon   |
-| `gpt-5.4-nano` | Nejlevnější rychlá varianta |
+| Model           | Použití                                  |
+| --------------- | ---------------------------------------- |
+| `gpt-6-astra`   | Nejvyšší kvalita                         |
+| `gpt-5.6-sol`   | Výkonný model za nižší cenu než Astra    |
+| `gpt-5.6-terra` | Nejlepší poměr kvality a ceny            |
+| `gpt-5.6-luna`  | Nejlevnější varianta pro běžné požadavky |
 
 ### Google Gemini
 
-| Model                    | Použití                    |
-| ------------------------ | -------------------------- |
-| `gemini-3.1-pro-preview` | Nejlepší kvalita           |
-| `gemini-2.5-pro`         | Stabilní univerzální volba |
-| `gemini-2.5-flash`       | Nejlepší rychlost a cena   |
+| Model                    | Použití                                 |
+| ------------------------ | --------------------------------------- |
+| `gemini-3.1-pro-preview` | Nejvyšší kvalita, zatím ve fázi preview |
+| `gemini-3.8-flash`       | Nejnovější rychlý univerzální model     |
+| `gemini-3.5-flash-lite`  | Nejnižší cena a rychlá odezva           |
 
 ### Anthropic Claude
 
-> Claude Opus je pro testové otázky zbytečně drahý — není potřeba.
+> Pro běžné testové otázky začněte modelem Sonnet 5. Fable a Opus dávají smysl jen tehdy, když chcete co nejvyšší kvalitu bez ohledu na cenu.
 
-| Model               | Použití                    |
-| ------------------- | -------------------------- |
-| `claude-sonnet-4-6` | Nejlepší kvalita/cena      |
-| `claude-haiku-4-5`  | Nejrychlejší a nejlevnější |
+| Model              | Použití                            |
+| ------------------ | ---------------------------------- |
+| `claude-fable-5-1` | Nejvyšší dostupná kvalita          |
+| `claude-opus-5`    | Velmi vysoká kvalita               |
+| `claude-sonnet-5`  | Nejlepší poměr kvality a rychlosti |
+| `claude-haiku-4-5` | Nejrychlejší a nejlevnější         |
 
 ### OpenRouter
 
@@ -117,30 +120,35 @@ Modely jsou v rozšíření řazené: nejdřív nejlepší **zdarma**, pak **pla
 
 **Zdarma:**
 
-| Model                                    |
-| ---------------------------------------- |
-| `qwen/qwen3-coder:free`                  |
-| `openai/gpt-oss-120b:free`               |
-| `meta-llama/llama-3.3-70b-instruct:free` |
-| `google/gemma-4-31b-it:free`             |
-| `nvidia/nemotron-3-super-120b-a12b:free` |
+| Model                                    | Poznámka                                 |
+| ---------------------------------------- | ---------------------------------------- |
+| `openrouter/free`                        | Automaticky vybere dostupný model zdarma |
+| `thinkingmachines/inkling:free`          | Silný obecný multimodální model          |
+| `inclusionai/ling-3.0-flash-vl:free`     | Rychlý model s podporou obrázků          |
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | Silný model pro textové otázky           |
+| `google/gemma-4-31b-it:free`             | Multimodální model od Googlu             |
 
 **Placené:**
 
-| Model                         |
-| ----------------------------- |
-| `anthropic/claude-sonnet-4.6` |
-| `openai/gpt-5.4`              |
-| `google/gemini-2.5-pro`       |
-| `openai/gpt-5.4-mini`         |
+| Model                        |
+| ---------------------------- |
+| `anthropic/claude-fable-5.1` |
+| `openai/gpt-6-astra`         |
+| `anthropic/claude-opus-5`    |
+| `openai/gpt-5.6-sol`         |
+| `anthropic/claude-sonnet-5`  |
+| `google/gemini-3.8-flash`    |
 
 ### Rychlé doporučení
 
-| Situace          | Doporučený model                                         |
-| ---------------- | -------------------------------------------------------- |
-| Nejlepší kvalita | `gpt-5.4`, `claude-sonnet-4-6`, `gemini-3.1-pro-preview` |
-| Rychlost a cena  | `gpt-5.4-mini`, `gemini-2.5-flash`, `claude-haiku-4-5`   |
-| Zdarma           | `qwen/qwen3-coder:free`, `openai/gpt-oss-120b:free`      |
+| Situace          | Doporučený model                                            |
+| ---------------- | ----------------------------------------------------------- |
+| Nejvyšší kvalita | `gpt-6-astra`, `claude-fable-5-1`, `gemini-3.1-pro-preview` |
+| Kvalita a cena   | `gpt-5.6-terra`, `gemini-3.8-flash`, `claude-sonnet-5`      |
+| Nejnižší cena    | `gpt-5.6-luna`, `gemini-3.5-flash-lite`, `claude-haiku-4-5` |
+| Zdarma           | `openrouter/free`, `thinkingmachines/inkling:free`          |
+
+Zdroje: [OpenAI](https://developers.openai.com/api/docs/models), [Google Gemini](https://ai.google.dev/gemini-api/docs/models), [Anthropic Claude](https://platform.claude.com/docs/en/models/overview) a [OpenRouter](https://openrouter.ai/docs/guides/overview/models).
 
 ---
 

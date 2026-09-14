@@ -5,6 +5,7 @@ import {
   parseModelResponse
 } from '../src/background/core/parse-model-response';
 import { pickBestReponse } from '../src/background/utils/pick-best-response';
+import { getFallbackModelsForProvider, supportsImageInput } from '../src/shared/provider';
 import {
   extractAnthropicText,
   extractOpenAIText,
@@ -38,4 +39,16 @@ test('normalizes OpenAI-compatible and Anthropic responses', () => {
   );
   assert.equal(extractAnthropicText({ content: [{ type: 'text', text: 'Praha' }] }), 'Praha');
   assert.equal(getAPIErrorMessage({ error: { message: 'Neplatný klíč' } }, 401), 'Neplatný klíč');
+});
+
+test('recommends current models and recognizes multimodal OpenRouter options', () => {
+  assert.deepEqual(getFallbackModelsForProvider('openai'), [
+    'gpt-6-astra',
+    'gpt-5.6-sol',
+    'gpt-5.6-terra',
+    'gpt-5.6-luna'
+  ]);
+  assert.equal(supportsImageInput('openrouter/free'), true);
+  assert.equal(supportsImageInput('thinkingmachines/inkling:free'), true);
+  assert.equal(supportsImageInput('inclusionai/ling-3.0-flash-vl:free'), true);
 });
