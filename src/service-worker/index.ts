@@ -42,20 +42,22 @@ function errorResponse(error: unknown): { ok: false; error: string; status?: num
   };
 }
 
-chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
-  if (!isAllowedSender(sender)) return;
+export function startServiceWorker(): void {
+  chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+    if (!isAllowedSender(sender)) return;
 
-  if (isChatCompletionMessage(message)) {
-    createChatCompletion(message.payload)
-      .then(data => sendResponse({ ok: true, data } satisfies ChatCompletionResponse))
-      .catch(error => sendResponse(errorResponse(error) satisfies ChatCompletionResponse));
-    return true;
-  }
+    if (isChatCompletionMessage(message)) {
+      createChatCompletion(message.payload)
+        .then(data => sendResponse({ ok: true, data } satisfies ChatCompletionResponse))
+        .catch(error => sendResponse(errorResponse(error) satisfies ChatCompletionResponse));
+      return true;
+    }
 
-  if (isModelListMessage(message)) {
-    listModels(message.payload)
-      .then(models => sendResponse({ ok: true, data: { models } } satisfies ModelListResponse))
-      .catch(error => sendResponse(errorResponse(error) satisfies ModelListResponse));
-    return true;
-  }
-});
+    if (isModelListMessage(message)) {
+      listModels(message.payload)
+        .then(models => sendResponse({ ok: true, data: { models } } satisfies ModelListResponse))
+        .catch(error => sendResponse(errorResponse(error) satisfies ModelListResponse));
+      return true;
+    }
+  });
+}

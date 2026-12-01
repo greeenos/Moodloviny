@@ -1,6 +1,4 @@
 node_modules/
 .claude/
-extension/*.js
-extension/*.js.map
-extension/popup/*.js
-extension/popup/*.js.map
+.output/
+.wxt/

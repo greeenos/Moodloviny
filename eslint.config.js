@@ -6,7 +6,7 @@ const tseslint = require('typescript-eslint');
 
 module.exports = [
   {
-    ignores: ['**/node_modules/*', '**/dist/*', '**/*.js']
+    ignores: ['**/node_modules/*', '**/dist/*', '**/*.js', '.output/**', '.wxt/**']
   },
 
   js.configs.recommended,

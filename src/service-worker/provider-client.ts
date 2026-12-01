@@ -3,7 +3,13 @@ import type {
   ChatContentPart,
   ChatMessage
 } from 'shared/extension-messages';
-import { getProviderBaseURL, normalizeModelId, type Provider } from 'shared/provider';
+import {
+  REASONING_HEADROOM_TOKENS,
+  getProviderBaseURL,
+  isReasoningModel,
+  normalizeModelId,
+  type Provider
+} from 'shared/provider';
 
 const ANTHROPIC_VERSION = '2023-06-01';
 
@@ -25,6 +31,8 @@ function safelyParseJson(text: string): unknown {
 }
 
 export function getAPIErrorMessage(data: unknown, status: number): string {
+  // Gemini's OpenAI-compatible endpoint wraps its error in an array.
+  if (Array.isArray(data)) data = data[0];
   if (typeof data === 'object' && data !== null) {
     const record = data as Record<string, unknown>;
     const maybeError = record.error;
@@ -68,11 +76,14 @@ async function requestJson(
   }
 }
 
-function providerHeaders(provider: Provider, apiKey: string): Record<string, string> {
+export function providerHeaders(provider: Provider, apiKey: string): Record<string, string> {
   if (provider === 'claude') {
     return {
       'x-api-key': apiKey,
       'anthropic-version': ANTHROPIC_VERSION,
+      // The extension's fetch carries a chrome-extension:// Origin; without this header
+      // Anthropic rejects it as a browser CORS request.
+      'anthropic-dangerous-direct-browser-access': 'true',
       'Content-Type': 'application/json'
     };
   }
@@ -96,7 +107,7 @@ function dataUrlToAnthropicPart(part: ChatContentPart): Record<string, unknown> 
   };
 }
 
-function toAnthropicBody(payload: ChatCompletionRequestPayload): Record<string, unknown> {
+export function toAnthropicBody(payload: ChatCompletionRequestPayload): Record<string, unknown> {
   const system = payload.body.messages
     .filter(message => message.role === 'system')
     .map(message => (typeof message.content === 'string' ? message.content : ''))
@@ -121,13 +132,15 @@ function toAnthropicBody(payload: ChatCompletionRequestPayload): Record<string, 
   };
 }
 
-function toOpenAIBody(payload: ChatCompletionRequestPayload): Record<string, unknown> {
+export function toOpenAIBody(payload: ChatCompletionRequestPayload): Record<string, unknown> {
+  const maxTokens =
+    payload.body.maxTokens + (isReasoningModel(payload.body.model) ? REASONING_HEADROOM_TOKENS : 0);
   return {
     model: payload.body.model,
     messages: payload.body.messages,
     [payload.provider === 'gemini' || payload.provider === 'openrouter'
       ? 'max_tokens'
-      : 'max_completion_tokens']: payload.body.maxTokens
+      : 'max_completion_tokens']: maxTokens
   };
 }
 

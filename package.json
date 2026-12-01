@@ -1,16 +1,19 @@
 {
   "name": "moodloviny",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Rozšíření pro Chrome, které vám pomůže řešit Moodle testy s pomocí AI (OpenAI, Google Gemini, Anthropic Claude, OpenRouter).",
   "scripts": {
-    "build": "npm run prettier && npm run lint && npm run fastBuild",
-    "fastBuild": "rollup -c",
-    "lint": "eslint . --ext .ts",
+    "dev": "wxt",
+    "build": "npm run prettier && npm run lint && wxt build",
+    "fastBuild": "wxt build",
+    "zip": "wxt zip",
+    "lint": "eslint .",
     "prettier": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/unit.test.ts",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run fastBuild"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run fastBuild",
+    "smoke": "tsx test/smoke.mts"
   },
   "repository": {
     "type": "git",
@@ -34,18 +37,16 @@
   "homepage": "https://github.com/greeenos/Moodloviny#readme",
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@rollup/plugin-node-resolve": "^16.0.0",
-    "@rollup/plugin-terser": "^1.0.0",
-    "@rollup/plugin-typescript": "^12.1.4",
     "@types/chrome": "^0.1.1",
+    "@types/node": "^22.20.7",
     "@typescript-eslint/eslint-plugin": "^8.26.1",
     "@typescript-eslint/parser": "^8.38.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.6.2",
-    "rollup": "^4.59.0",
     "tsx": "^4.20.5",
     "typescript": "^5.8.3",
-    "typescript-eslint": "^8.38.0"
+    "typescript-eslint": "^8.38.0",
+    "wxt": "^0.21.5"
   }
 }

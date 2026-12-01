@@ -15,14 +15,16 @@ async function loadConfig(): Promise<Config | undefined> {
   return legacy;
 }
 
-chrome.runtime.onMessage.addListener(message => {
-  if (message?.type !== CLEAR_HISTORY_MESSAGE_TYPE) return;
-  clearStoredHistory();
-  return Promise.resolve({ ok: true });
-});
+export function startContentScript(): void {
+  chrome.runtime.onMessage.addListener(message => {
+    if (message?.type !== CLEAR_HISTORY_MESSAGE_TYPE) return;
+    clearStoredHistory();
+    return Promise.resolve({ ok: true });
+  });
 
-void loadConfig().then(config => {
-  if (!config) return;
-  if (config.code) codeListener(config);
-  else setUpMoodloviny(config);
-});
+  void loadConfig().then(config => {
+    if (!config) return;
+    if (config.code) codeListener(config);
+    else setUpMoodloviny(config);
+  });
+}

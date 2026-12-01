@@ -9,10 +9,10 @@
     "allowSyntheticDefaultImports": true,
     "noImplicitAny": true,
     "sourceMap": false,
-    "outDir": "extension",
-    "types": ["chrome"],
+    "types": ["chrome", "node"],
     "typeRoots": ["node_modules/@types"],
-    "strictBindCallApply": true
+    "strictBindCallApply": true,
+    "skipLibCheck": true
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "entrypoints/**/*", "wxt.config.ts", "test/**/*.ts", "test/**/*.mts"]
 }

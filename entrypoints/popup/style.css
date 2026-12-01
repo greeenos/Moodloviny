@@ -1,6 +1,6 @@
 @font-face {
   font-family: Segeo UI;
-  src: url(../../fonts/Segoe\ UI.ttf);
+  src: url('/fonts/Segoe UI.ttf');
 }
 
 :root {

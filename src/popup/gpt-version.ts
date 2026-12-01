@@ -7,6 +7,8 @@ import {
 } from 'shared/extension-messages';
 import {
   OPENROUTER_RECOMMENDED_FREE_MODELS,
+  detectProviderFromKey,
+  isDefaultBaseURL,
   OPENROUTER_RECOMMENDED_PAID_MODELS,
   getFallbackModelsForProvider,
   getProviderBaseURL,
@@ -226,7 +228,22 @@ providerSelector.addEventListener('change', () => {
   syncBaseURLWithProvider();
   void populateDatalistWithGptVersions();
 });
-apiKeySelector.addEventListener('change', () => void populateDatalistWithGptVersions());
+// A pasted key picks its own provider (unless a custom endpoint is set), so any key just works.
+function switchProviderToKey(): boolean {
+  const detected = detectProviderFromKey(apiKeySelector.value);
+  if (!detected || detected === getCurrentProvider() || !isDefaultBaseURL(baseURLSelector.value))
+    return false;
+  providerSelector.value = detected;
+  providerSelector.dispatchEvent(new Event('change'));
+  showMessage({
+    msg: `Rozpoznán klíč pro ${providerSelector.selectedOptions[0]?.text ?? detected}, poskytovatel přepnut.`
+  });
+  return true;
+}
+apiKeySelector.addEventListener('input', switchProviderToKey);
+apiKeySelector.addEventListener('change', () => {
+  if (!switchProviderToKey()) void populateDatalistWithGptVersions();
+});
 baseURLSelector.addEventListener('change', () => {
   lastValidationKey = '';
   void populateDatalistWithGptVersions();

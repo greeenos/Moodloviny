@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="extension/icon.png" alt="Moodloviny logo" width="120">
+<img src="public/icon.png" alt="Moodloviny logo" width="120">
 
 <br><br>
 
@@ -50,14 +50,16 @@ npm install
 npm run build
 ```
 
-**Bez Gitu** — na stránce repozitáře klikněte **Code → Download ZIP** a rozbalte.
+**Bez Gitu a bez buildu** — stáhněte `moodloviny-*-chrome.zip` z [Releases](https://github.com/greeenos/Moodloviny/releases/latest) a rozbalte.
 
 ### 2. Instalace rozšíření
 
 1. Otevřete `chrome://extensions/`
 2. Zapněte **Vývojářský režim** (vpravo nahoře)
 3. Klikněte **Načíst rozbalené**
-4. Vyberte složku `extension`
+4. Vyberte složku `.output/chrome-mv3` (po buildu), nebo rozbalenou složku ze zipu z Releases
+
+Funguje v Chrome, Brave, Opeře i Edge.
 
 > Doporučujeme si rozšíření připnout do lišty prohlížeče.
 
@@ -68,6 +70,8 @@ npm run build
 3. Vložte **API klíč**
 4. Vyberte **model**
 5. Nastavení se **ukládá automaticky**
+
+Poskytovatele nemusíte vybírat ručně: po vložení klíče se podle jeho tvaru (`sk-…`, `AIza…`, `sk-ant-…`, `sk-or-…`) přepne sám. Výjimkou je vlastní API endpoint.
 
 ---
 
@@ -228,17 +232,20 @@ API klíč se ukládá pouze lokálně v profilu prohlížeče a nesynchronizuje
 ### Build příkazy
 
 ```bash
-npm run build       # plný build (lint + prettier + rollup)
-npm run fastBuild   # jen rollup
-npm run lint
-npm run prettier
+npm run dev         # WXT dev režim, rozšíření se samo načte a obnovuje
+npm run build       # plný build (prettier + lint + wxt build) -> .output/chrome-mv3
+npm run fastBuild   # jen wxt build
+npm run zip         # zip pro Releases / Chrome Web Store
+npm run check       # formát, lint, typy, testy, build
+npm run smoke       # živý test všech 4 API (klíče z OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY)
 ```
 
 ### Struktura projektu
 
 ```
 Moodloviny/
-├── extension/      # zkompilované rozšíření
+├── entrypoints/    # WXT vstupy: background, content script, popup
+├── public/         # ikona a font
 ├── src/            # zdrojový kód (TypeScript)
 │   ├── background/ # content script (logika otázek)
 │   ├── popup/      # UI rozšíření

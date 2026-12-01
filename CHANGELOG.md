@@ -2,6 +2,24 @@
 
 Vsechny dulezite zmeny projektu Moodloviny.
 
+## [1.2.0] - 2026-12-01
+
+### Pridano
+
+- Poskytovatel se po vlozeni klice prepne sam podle jeho tvaru (OpenAI, Gemini, Claude, OpenRouter).
+- `npm run smoke`: zivy test vsech ctyr API.
+- Zip rozsireni v GitHub Releases pri kazdem tagu `v*`.
+
+### Opraveno
+
+- Reasoning modely (GPT-5+, o-serie, Gemini 2.5+, volne OpenRouter modely) uz nevraci prazdnou odpoved: dostanou rezervu tokenu na premysleni. Tlacitko "Overit model" s nimi fungovalo jen naprazdno.
+- Claude: hlavicka pro prime volani z prohlizece (`anthropic-dangerous-direct-browser-access`).
+- Gemini: chyby API (napr. neplatny klic) se zobrazi celym textem misto "API vratilo stav 400".
+
+### Zmeneno
+
+- Build pres WXT misto Rollupu, vystup v `.output/chrome-mv3`; slozka `extension/` uz neni v repozitari.
+
 ## [1.1.0] - 2026-09-14
 
 ### Pridano
