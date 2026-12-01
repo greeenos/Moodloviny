@@ -24,16 +24,18 @@
 
 ## Co to je
 
-Jednoduché rozšíření pro **Chrome / Brave / Opera**, které pomáhá s otázkami v Moodle pomocí AI.
+Jednoduché rozšíření pro **Chrome / Brave / Operu / Edge**, které pomáhá s otázkami v Moodle pomocí AI.
 
 Podporuje 4 poskytovatele:
 
-| Poskytovatel     | Poznámka                | Status          |
-| ---------------- | ----------------------- | --------------- |
-| OpenAI           | Placené                 | ✅ Podporováno  |
-| Google Gemini    | Zdarma pro studenty     | ✅ 100% funkční |
-| Anthropic Claude | Placené                 | ✅ Podporováno  |
-| OpenRouter       | Zdarma i placené modely | ✅ 100% funkční |
+| Poskytovatel     | Poznámka                | Tvar klíče |
+| ---------------- | ----------------------- | ---------- |
+| OpenAI           | Placené                 | `sk-…`     |
+| Google Gemini    | Zdarma pro studenty     | `AIza…`    |
+| Anthropic Claude | Placené                 | `sk-ant-…` |
+| OpenRouter       | Zdarma i placené modely | `sk-or-…`  |
+
+Endpointy, hlavičky a chybové hlášky všech čtyř se ověřují proti skutečným API (`npm run smoke`).
 
 ---
 
@@ -66,12 +68,10 @@ Funguje v Chrome, Brave, Opeře i Edge.
 ### 3. První nastavení
 
 1. Klikněte na ikonu Moodloviny
-2. Vyberte **poskytovatele** (OpenAI / Gemini / Claude / OpenRouter)
-3. Vložte **API klíč**
-4. Vyberte **model**
+2. Vložte **API klíč**: poskytovatel se podle tvaru klíče přepne sám (výjimkou je vlastní endpoint, pak ho vyberte ručně)
+3. Vyberte **model**: seznam se načte přímo od poskytovatele
+4. Tlačítkem **Ověřit model** pošlete jeden krátký testovací dotaz
 5. Nastavení se **ukládá automaticky**
-
-Poskytovatele nemusíte vybírat ručně: po vložení klíče se podle jeho tvaru (`sk-…`, `AIza…`, `sk-ant-…`, `sk-or-…`) přepne sám. Výjimkou je vlastní API endpoint.
 
 ---
 
@@ -158,17 +158,16 @@ Zdroje: [OpenAI](https://developers.openai.com/api/docs/models), [Google Gemini]
 
 ## Podporované typy otázek
 
-| ✅ Podporováno                     | ❌ Nepodporováno                   |
-| ---------------------------------- | ---------------------------------- |
-| Jedna správná odpověď (radio)      | Nahrávání souborů                  |
-| Více správných odpovědí (checkbox) | Některé složité interaktivní prvky |
-| Rozbalovací seznam (select)        |                                    |
-| Číselné pole                       |                                    |
-| Textové pole                       |                                    |
-| Delší text (Atto editor)           |                                    |
-| Seřazení položek                   |                                    |
-| Párování                           |                                    |
-| Drag & drop do textu (ddwtos)      |                                    |
+| ✅ Podporováno                             | ❌ Nepodporováno                   |
+| ------------------------------------------ | ---------------------------------- |
+| Jedna správná odpověď (radio)              | Nahrávání souborů                  |
+| Více správných odpovědí (checkbox)         | Některé složité interaktivní prvky |
+| Rozbalovací seznam (select)                |                                    |
+| Číselné pole                               |                                    |
+| Textové pole                               |                                    |
+| Delší text (Atto a jiné editory)           |                                    |
+| Párování a řazení přes rozbalovací seznamy |                                    |
+| Drag & drop do textu (ddwtos)              |                                    |
 
 ---
 
@@ -193,15 +192,21 @@ Zdroje: [OpenAI](https://developers.openai.com/api/docs/models), [Google Gemini]
 
 ## Nastavení — přehled možností
 
-| Možnost           | Popis                                                 |
-| ----------------- | ----------------------------------------------------- |
-| Efekt psaní       | Odpověď se zobrazuje postupně jako psaní              |
-| Efekt mouseover   | Aktivace po najetí myší na odpovědi                   |
-| Neomezené pokusy  | Rozšíření se po kliknutí nevypne                      |
-| Uložit historii   | Lepší kontext, ale vyšší spotřeba tokenů              |
-| Zahrnout obrázky  | Vhodné pro otázky s grafy a obrázky                   |
-| Kód aktivace      | Ruční ochrana — rozšíření se zapne jen po zadání kódu |
-| Minimální jistota | Při nízké jistotě se odpověď automaticky nevyplní     |
+| Možnost            | Popis                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| Endpoint           | Vlastní API URL (proxy, kompatibilní služba)                                       |
+| Max tokeny         | Délka odpovědi (nejvýš 350; reasoning modely dostanou navíc rezervu na přemýšlení) |
+| Konzole logů       | Výpis průběhu do konzole prohlížeče                                                |
+| Indikace v nadpisu | Stav požadavku v titulku záložky                                                   |
+| Indikace kurzoru   | Kurzor ukazuje, že se čeká na odpověď                                              |
+| Timeout požadavku  | Požadavek se po 20 s zruší                                                         |
+| Efekt psaní        | Odpověď se zobrazuje postupně jako psaní                                           |
+| Efekt mouseover    | Aktivace po najetí myší na odpovědi                                                |
+| Neomezené pokusy   | Rozšíření se po kliknutí nevypne                                                   |
+| Uložit historii    | Lepší kontext, ale vyšší spotřeba tokenů                                           |
+| Zahrnout obrázky   | Vhodné pro otázky s grafy a obrázky                                                |
+| Kód aktivace       | Ruční ochrana — rozšíření se zapne jen po zadání kódu                              |
+| Minimální jistota  | Při nízké jistotě se odpověď automaticky nevyplní                                  |
 
 API klíč se ukládá pouze lokálně v profilu prohlížeče a nesynchronizuje se přes účet Google.
 
@@ -213,6 +218,7 @@ API klíč se ukládá pouze lokálně v profilu prohlížeče a nesynchronizuje
 
 - Zkontrolujte, že je vložen celý klíč bez mezer
 - Ověřte, že klíč není zrušený nebo bez kreditu
+- Hláška poskytovatele (např. „invalid x-api-key“) se zobrazí v okně rozšíření tak, jak ji API vrátilo
 
 ### Nenačítají se modely
 
@@ -249,8 +255,10 @@ Moodloviny/
 ├── src/            # zdrojový kód (TypeScript)
 │   ├── background/ # content script (logika otázek)
 │   ├── popup/      # UI rozšíření
-│   └── service-worker/
-└── package.json
+│   ├── service-worker/ # volání API poskytovatelů
+│   └── shared/     # poskytovatelé, modely, zprávy mezi částmi
+├── test/           # unit testy, smoke test API, testovací Moodle stránky
+└── wxt.config.ts   # manifest a build
 ```
 
 ---
